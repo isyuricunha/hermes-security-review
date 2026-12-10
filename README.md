@@ -1,6 +1,16 @@
 # Hermes Security Review
 
-A standalone extension for Hermes Agent.
+Automated diff and Git-operation security reviews with a dedicated Hermes auxiliary model.
+
+## Purpose and use cases
+
+Add a security-focused review layer to engineering work at turn boundaries and selected Git operations. Use configured review credentials, existing project rules and the native verification flow; this supplements, rather than replaces, deterministic security tests.
+
+Typical use cases:
+
+- Review an authentication or authorization change before publishing it.
+- Inspect a proposed commit or push for security-relevant regressions.
+- Investigate suspicious changes with the bundled security-review skill and review status commands.
 
 ## Installation
 
