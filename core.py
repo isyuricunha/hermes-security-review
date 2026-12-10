@@ -1,4 +1,4 @@
-"""Coordinator for ella-security-review: hooks in, reviews in the background, findings out.
+"""Coordinator for security-review: hooks in, reviews in the background, findings out.
 
 Layer 2 (turn-end diff review). ``pre_tool_call`` snapshots each file before its first edit in a
 turn. When the agent first tries to finish (``pre_verify`` attempt 0) the review starts in the

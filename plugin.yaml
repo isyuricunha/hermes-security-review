@@ -1,4 +1,4 @@
-name: ella-security-review
+name: security-review
 version: "1.1.0"
 description: "Layers 2 and 3 of Anthropic's security-guidance plugin for Hermes: a turn-end LLM diff review and an agentic git commit/push review, project security rules, and Anthropic's /security-review as a skill. Reviews run on auxiliary.security_review."
 author: "Yuri Cunha"
