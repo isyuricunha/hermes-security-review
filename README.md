@@ -8,16 +8,20 @@ Requires [Hermes Agent](https://github.com/NousResearch/hermes-agent) 1.0 with t
 
 ```bash
 hermes plugins install isyuricunha/hermes-security-review --no-enable
-hermes plugins doctor ella-security-review --ci
+hermes plugins doctor security-review --ci
 ```
 
-Configure the auxiliary model route below before enabling with `hermes plugins enable ella-security-review`. Automated reviews may consume model quota.
+Configure the auxiliary model route below before enabling with `hermes plugins enable security-review`. Automated reviews may consume model quota.
+
+## Migrating an existing installation
+
+The installed plugin ID is now `security-review`. Existing installations using `ella-security-review` must be migrated explicitly: the native Git updater does not rename non-catalog installations. Back up any plugin-local files, state and configuration first. Stop or disable the old instance using the native plugin manager, migrate its configuration entry and state to the new ID, and install the new name with the instructions above. Do not enable both names at once. Preserve existing state and permissions; do not use a forced reinstall to overwrite a different plugin.
 
 ## Update and removal
 
 ```bash
-hermes plugins update ella-security-review
-hermes plugins disable ella-security-review
+hermes plugins update security-review
+hermes plugins disable security-review
 ```
 
 Use the activation information printed by Hermes. Start a new session when required; restart an existing gateway only when idle if Hermes reports that it is necessary.

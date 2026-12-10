@@ -1,4 +1,4 @@
-"""ella-security-review: layers 2 and 3 of Anthropic's security-guidance plugin for Hermes.
+"""security-review: layers 2 and 3 of Anthropic's security-guidance plugin for Hermes.
 
 Layer 1 (instant pattern warnings on writes) is Hermes' bundled ``security-guidance`` plugin; this
 plugin adds the turn-end LLM diff review, the agentic commit/push review, project rules
@@ -46,7 +46,7 @@ def register(ctx: Any) -> None:
     ctx.register_hook("pre_verify", coordinator.on_pre_verify)
     ctx.register_hook("post_tool_call", coordinator.on_post_tool_call)
 
-    ctx.register_system_prompt_section("ella-security-review.guide",
+    ctx.register_system_prompt_section("security-review.guide",
                                        lambda _info: SECTION if settings().enabled else "", max_chars=4000)
 
     skill = Path(__file__).resolve().parent / "skills" / "security-review" / "SKILL.md"
