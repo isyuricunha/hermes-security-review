@@ -1,0 +1,20 @@
+ella-security-review
+Copyright (c) 2026 Yuri Cunha. Licensed under AGPL-3.0-only, except the parts below.
+
+This plugin includes material from Anthropic, PBC:
+
+1. anthropics/claude-plugins-official, plugins/security-guidance (Apache License 2.0,
+   LICENSES/Apache-2.0.txt). _upstream.py is generated verbatim from its hooks/llm.py,
+   hooks/review_api.py, hooks/gitutil.py, hooks/extensibility.py and hooks/hooks.json by
+   scripts/gen_upstream.py (pinned commit recorded in the file). diffs.py, extensibility.py and
+   engine.py port functions from the same files (_is_reviewable_source, _prioritize_diff_files,
+   cap_diff_for_prompt, _has_redos_structure, _validate_pattern, tag_diff_anchor,
+   filter_by_severity, format_findings) and are marked as such. Modifications: Hermes paths
+   (~/.hermes and <project>/.hermes instead of ~/.claude and <project>/.claude), JSON-in-text
+   transport instead of structured outputs, and read-only lookups in rounds instead of the
+   Claude Agent SDK.
+
+2. anthropics/claude-code-security-review, .claude/commands/security-review.md (MIT License,
+   LICENSES/MIT-claude-code-security-review.txt, Copyright (c) 2025 Anthropic).
+   skills/security-review/SKILL.md is generated from it; the analysis instructions are verbatim,
+   the git-gathering steps and the tool mapping are adapted for Hermes.
