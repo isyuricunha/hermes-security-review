@@ -2,6 +2,26 @@
 
 A standalone extension for Hermes Agent.
 
+## Installation
+
+Requires [Hermes Agent](https://github.com/NousResearch/hermes-agent) 1.0 with the native plugin manager.
+
+```bash
+hermes plugins install isyuricunha/hermes-security-review --no-enable
+hermes plugins doctor ella-security-review --ci
+```
+
+Configure the auxiliary model route below before enabling with `hermes plugins enable ella-security-review`. Automated reviews may consume model quota.
+
+## Update and removal
+
+```bash
+hermes plugins update ella-security-review
+hermes plugins disable ella-security-review
+```
+
+Use the activation information printed by Hermes. Start a new session when required; restart an existing gateway only when idle if Hermes reports that it is necessary.
+
 ## Verification
 
 Run `hermes --run-module unittest discover -s . -p test_compat.py` with Hermes 1.0 installed. Review the plugin and its permissions before enabling it.
