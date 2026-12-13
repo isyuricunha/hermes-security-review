@@ -2,6 +2,12 @@
 
 <!-- version list -->
 
+## v2.1.1 (2026-12-13)
+
+### Bug Fixes
+
+* use portable review examples for native plugin installation ([3906a54](https://github.com/isyuricunha/hermes-security-review/commit/3906a54272d9bd9335793b01c130ce295cefb8ba))
+
 ## v2.1.0 (2026-12-13)
 
 ### Features
