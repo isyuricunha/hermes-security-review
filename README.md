@@ -36,6 +36,10 @@ hermes plugins disable security-review
 
 Use the activation information printed by Hermes. Start a new session when required; restart an existing gateway only when idle if Hermes reports that it is necessary.
 
+## Review availability
+
+The system prompt and `/security-review status` reflect the effective review settings. A zero `agent.max_verify_nudges` prevents Hermes from calling `pre_verify`. With that budget the plugin skips turn-end snapshots and reports that layer as off. Git event reviews and project patterns keep their own settings. On older hosts without a budget reader, eligibility depends on actual hook dispatch. Use `/security-review status` for recent outcomes. The `last` subcommand shows the latest delivered findings, not the reviewed SHA or a clean verdict. Correlate the outcome with the actual diff or revision independently. A silent hook cannot certify a change.
+
 ## Verification
 
 Run `hermes --run-module unittest discover -s . -p test_compat.py` with Hermes 1.0 installed. Review the plugin and its permissions before enabling it.

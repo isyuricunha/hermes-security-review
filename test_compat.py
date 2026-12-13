@@ -22,3 +22,34 @@ class CompatibilityTests(unittest.TestCase):
         self.assertNotIn("synthetic-fixture-secret", host.egress_redactor()("Bearer synthetic-fixture-secret"))
         self.assertEqual(core.classify_git("git commit -m fixture"), "commit")
         self.assertEqual(core.classify_git("git push"), "push")
+
+    def test_zero_hook_budget_disables_only_the_turn_end_layer(self):
+        from compat_plugin import core
+        base = core.Settings()
+        with patch.object(plugin, "_verify_budget", return_value=0):
+            current = plugin._effective_settings(base)
+        self.assertTrue(base.stop_review)
+        self.assertFalse(current.stop_review)
+        self.assertTrue(current.commit_review and current.push_review and current.project_patterns)
+        guide = plugin._guide(current)
+        self.assertIn("Turn-end diff review is off", guide)
+        self.assertIn("commit", guide)
+        self.assertIn("push", guide)
+
+    def test_guide_reflects_settings_without_promising_success(self):
+        from compat_plugin import core
+        with patch.object(plugin, "_verify_budget", return_value=2):
+            current = plugin._effective_settings(core.Settings(commit_review=False, push_review=False))
+            self.assertTrue(current.stop_review)
+            self.assertFalse(plugin._effective_settings(core.Settings(stop_review=False)).stop_review)
+        self.assertIn("eligible", plugin._guide(current))
+        self.assertNotIn("commit", plugin._guide(current))
+        self.assertNotIn("push", plugin._guide(current))
+        self.assertEqual(plugin._guide(core.Settings(enabled=False)), "")
+        self.assertIn("evidence", plugin._guide(current))
+
+    def test_missing_runtime_metadata_preserves_configured_reviews(self):
+        from compat_plugin import core
+        with patch.object(plugin, "_verify_budget", return_value=None):
+            self.assertTrue(plugin._effective_settings(core.Settings()).stop_review)
+            self.assertFalse(plugin._effective_settings(core.Settings(stop_review=False)).stop_review)

@@ -6,22 +6,51 @@ plugin adds the turn-end LLM diff review, the agentic commit/push review, projec
 """
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
 from . import core, host
 from .engine import TASK_KEY, Reviewer
 
-SECTION = """## Security review
+def _verify_budget():
+    """Use the same counter as the host stop gate. Older hosts may not expose it."""
+    try:
+        from agent.verify_hooks import max_verify_nudges
+        return max_verify_nudges()
+    except (ImportError, AttributeError, TypeError, ValueError):
+        return None
 
-The plugin reviews changed code at turn completion and after git operations. Investigate actionable findings and explain any false positives. Use the registered security-review skill for an explicit review."""
+
+def _effective_settings(config: core.Settings) -> core.Settings:
+    if config.enabled and config.stop_review and _verify_budget() == 0:
+        return replace(config, stop_review=False)
+    return config
+
+
+def _guide(config: core.Settings) -> str:
+    if not config.enabled:
+        return ""
+    lines = ["## Security review"]
+    if config.stop_review:
+        lines.append("Changed files are eligible for turn-end diff review when the host calls pre_verify.")
+    else:
+        lines.append("Turn-end diff review is off. Check the diff during the task.")
+    events = [name for name, enabled in (("commit", config.commit_review),
+                                         ("push", config.push_review)) if enabled]
+    if events:
+        lines.append("An eligible " + " or ".join(events) + " can start a separate background review.")
+    lines.append("Require evidence before reporting a review. Address findings or explain why they do not "
+                 "apply. Silence is not clearance. Use security-review:security-review for an explicit review.")
+    return lines[0] + "\n\n" + " ".join(lines[1:])
+
 
 USAGE = "Usage: /security-review [status|last|on|off]"
 
 
 def register(ctx: Any) -> None:
     def settings() -> core.Settings:
-        return core.Settings.load(lambda key, default: ctx.get_config(key, default))
+        return _effective_settings(core.Settings.load(lambda key, default: ctx.get_config(key, default)))
 
     def inject(message: str, session_key: str) -> bool:
         return bool(ctx.inject_message(message, role="user", session_key=session_key or None))
@@ -47,7 +76,7 @@ def register(ctx: Any) -> None:
     ctx.register_hook("post_tool_call", coordinator.on_post_tool_call)
 
     ctx.register_system_prompt_section("security-review.guide",
-                                       lambda _info: SECTION if settings().enabled else "", max_chars=4000)
+                                       lambda _info: _guide(settings()), max_chars=4000)
 
     skill = Path(__file__).resolve().parent / "skills" / "security-review" / "SKILL.md"
     ctx.register_skill("security-review", skill,
