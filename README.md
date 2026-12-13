@@ -9,12 +9,12 @@ Add a security-focused review layer to engineering work at turn boundaries and s
 Typical use cases:
 
 - Review an authentication or authorization change before publishing it.
-- Inspect a proposed commit or push for security-relevant regressions.
+- Inspect successful commits and pushes for security-relevant regressions; run an explicit review before publishing.
 - Investigate suspicious changes with the bundled security-review skill and review status commands.
 
 ## Installation
 
-Requires [Hermes Agent](https://github.com/NousResearch/hermes-agent) 1.0 with the native plugin manager.
+Requires [Hermes Agent](https://github.com/NousResearch/hermes-agent) 1.0.0 or a compatible later 1.x release with the native plugin manager.
 
 ```bash
 hermes plugins install isyuricunha/hermes-security-review --no-enable
@@ -46,7 +46,20 @@ Run `hermes --run-module unittest discover -s . -p test_compat.py` with Hermes 1
 
 ## Configuration
 
-Configure the native `auxiliary.security_review` model route before enabling automated reviews. Reviews can consume provider quota. The included NOTICE and third-party license files describe upstream material and licensing.
+Configure the native `auxiliary.security_review` model route before enabling automated reviews. Reviews can consume provider quota. For example, to use Git-event reviews and project rules without automatic turn-end reviews, merge the following into the active profile configuration:
+
+```yaml
+plugins:
+  entries:
+    security-review:
+      settings:
+        stop_review: false
+        commit_review: true
+        push_review: true
+        project_patterns: true
+```
+
+Commit and push reviews are triggered after a successful Git operation observed by the plugin; they do not block publication. Use the bundled security-review skill and appropriate checks before publishing when a pre-publication review is required. Check `/security-review status` after changing settings. The included NOTICE and third-party license files describe upstream material and licensing.
 
 ## Releases
 
