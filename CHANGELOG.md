@@ -2,6 +2,16 @@
 
 <!-- version list -->
 
+## v2.1.0 (2026-12-13)
+
+### Features
+
+* configure the findings reminder prefix per profile ([b46d6da](https://github.com/isyuricunha/hermes-security-review/commit/b46d6da3f06b84b3b8a619c2bd378abf514995f4))
+
+### Bug Fixes
+
+* report effective turn-end review availability ([b64e146](https://github.com/isyuricunha/hermes-security-review/commit/b64e1463c797cb81fd6f2ad0fb9992fbb36d2681))
+
 ## v2.0.0 (2026-12-10)
 
 ### Bug Fixes
