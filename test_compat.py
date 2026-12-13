@@ -53,3 +53,13 @@ class CompatibilityTests(unittest.TestCase):
         with patch.object(plugin, "_verify_budget", return_value=None):
             self.assertTrue(plugin._effective_settings(core.Settings()).stop_review)
             self.assertFalse(plugin._effective_settings(core.Settings(stop_review=False)).stop_review)
+
+class ProfileFallbackTests(unittest.TestCase):
+    def test_registration_keeps_findings_prefix_local(self):
+        from unittest.mock import Mock
+        ctx = Mock()
+        ctx.get_config.side_effect = lambda key, default: "Local note. " if key == "reminder_prefix" else default
+        with patch.object(plugin.core, "Coordinator") as ctor:
+            plugin.register(ctx)
+        self.assertEqual(ctor.call_args.kwargs["reminder_prefix"], "Local note. ")
+        self.assertIsNotNone(ctx.register_hook.call_args)

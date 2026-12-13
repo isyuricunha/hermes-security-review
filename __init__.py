@@ -55,7 +55,11 @@ def register(ctx: Any) -> None:
     def inject(message: str, session_key: str) -> bool:
         return bool(ctx.inject_message(message, role="user", session_key=session_key or None))
 
+    prefix = ctx.get_config("reminder_prefix", core.NUDGE_PREFIX)
+    if not isinstance(prefix, str) or not prefix.strip():
+        prefix = core.NUDGE_PREFIX
     coordinator = core.Coordinator(
+        reminder_prefix=prefix,
         reviewer=Reviewer(llm=ctx.llm, redactor=host.egress_redactor()), settings_loader=settings, state=ctx.state,
         inject=inject, resolve_path=host.resolve_tool_path, session_cwd=host.session_cwd,
         session_key=host.session_key, rg=host.ripgrep(),

@@ -263,7 +263,9 @@ class Coordinator:
     def __init__(self, *, reviewer: Reviewer, settings_loader: Callable[[], Settings], state: Any,
                  inject: Callable[[str, str], bool], resolve_path: Callable[[str, str], str],
                  session_cwd: Callable[[str], Optional[str]], session_key: Callable[[], str],
-                 rg: Optional[str] = None, clock: Callable[[], float] = time.time) -> None:
+                 rg: Optional[str] = None, clock: Callable[[], float] = time.time,
+                 reminder_prefix: str = NUDGE_PREFIX) -> None:
+        self.reminder_prefix = reminder_prefix
         self.reviewer = reviewer
         self.load_settings = settings_loader
         self.store = state
@@ -536,7 +538,7 @@ class Coordinator:
             return None
         with self._lock:
             st.nudged = True
-        message = NUDGE_PREFIX + format_findings(fresh)
+        message = self.reminder_prefix + format_findings(fresh)
         self._remember(message)
         self._record(settings, kind="stop", session=session_id[-12:], outcome="delivered", delivered="nudge",
                      findings=len(fresh))
