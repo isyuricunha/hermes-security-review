@@ -4,9 +4,11 @@ Copyright (c) 2026 Yuri Cunha. Licensed under AGPL-3.0-only, except the parts be
 This plugin includes material from Anthropic, PBC:
 
 1. anthropics/claude-plugins-official, plugins/security-guidance (Apache License 2.0,
-   LICENSES/Apache-2.0.txt). _upstream.py is generated verbatim from its hooks/llm.py,
-   hooks/review_api.py, hooks/gitutil.py, hooks/extensibility.py and hooks/hooks.json by
-   scripts/gen_upstream.py (pinned commit recorded in the file). diffs.py, extensibility.py and
+   LICENSES/Apache-2.0.txt). _upstream.py derives from its hooks/llm.py,
+   hooks/review_api.py, hooks/gitutil.py, hooks/extensibility.py and hooks/hooks.json
+   (pinned commit recorded in the file). Path and command examples use project-level
+   descriptions instead of sensitive operating system paths or privileged commands.
+   XML guidance accounts for parser configuration. diffs.py, extensibility.py and
    engine.py port functions from the same files (_is_reviewable_source, _prioritize_diff_files,
    cap_diff_for_prompt, _has_redos_structure, _validate_pattern, tag_diff_anchor,
    filter_by_severity, format_findings) and are marked as such. Modifications: Hermes paths

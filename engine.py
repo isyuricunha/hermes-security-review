@@ -1,6 +1,6 @@
 """The review engine: Anthropic's diff review (layer 2) and agentic commit review (layer 3).
 
-Prompts and schemas are Anthropic's, verbatim, from ``_upstream.py``. What differs is transport:
+Prompts and schemas derive from Anthropic's snapshot in ``_upstream.py`` (see NOTICE). For transport,
 upstream uses structured outputs and the Claude Agent SDK with Read/Grep/Glob; here any chat model
 behind ``ctx.llm`` answers in JSON, and read-only lookups run in rounds through ``RepoTools``
 (jailed to the repository, no writes, no shell). ``tag_diff_anchor``, ``filter_by_severity`` and

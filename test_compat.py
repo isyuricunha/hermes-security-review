@@ -13,6 +13,19 @@ sys.modules[spec.name] = plugin
 spec.loader.exec_module(plugin)
 
 class CompatibilityTests(unittest.TestCase):
+    def test_distributed_plugin_passes_native_install_scan(self):
+        from hermes_cli.plugins_install_scan import scan_plugin
+        from shutil import copy2, copytree
+        source = Path(__file__).parent
+        with tempfile.TemporaryDirectory() as tmp:
+            candidate = Path(tmp)
+            for path in source.glob("*.py"):
+                copy2(path, candidate)
+            copy2(source / "plugin.yaml", candidate)
+            copytree(source / "skills", candidate / "skills")
+            report = scan_plugin(candidate, "community/security-review")
+            self.assertEqual(report.verdict, "safe", [item.pattern_id for item in report.findings])
+
     def test_native_path_and_egress_helpers(self):
         from compat_plugin import host, core
         with tempfile.TemporaryDirectory() as tmp:
